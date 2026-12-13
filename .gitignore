@@ -1,0 +1,35 @@
+# ===== Node / NestJS =====
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.npm/
+
+# ===== Flutter / Dart =====
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+mobile_app/android/.gradle/
+mobile_app/android/local.properties
+mobile_app/android/app/debug/
+mobile_app/android/app/profile/
+mobile_app/android/app/release/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# ===== Logs & temp =====
+*.log
+npm-debug.log*
+*.pid
+*.seed
+debug.log
+
+# ===== OS / IDE =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
