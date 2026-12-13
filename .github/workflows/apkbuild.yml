@@ -45,7 +45,7 @@ jobs:
 
       # 5. تحليل الكود السريع (اختياري للتأكد من عدم وجود أخطاء واضحة)
       - name: تحليل الكود (flutter analyze)
-        run: flutter analyze || echo "تحذير: encontraron تحذيرات في التحليل"
+        run: flutter analyze || true
 
       # 6. بناء APK إصدار تصحيح الأخطاء (Debug)
       - name: بناء APK (Debug)
