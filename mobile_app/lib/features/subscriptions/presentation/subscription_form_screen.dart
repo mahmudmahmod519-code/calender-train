@@ -38,11 +38,11 @@ class _SubscriptionFormScreenState extends State<SubscriptionFormScreen> {
       locale: const Locale('ar'),
     );
     if (date == null) return;
+    if (!mounted) return;
 
     final time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(_paidAt ?? DateTime.now()),
-      locale: const Locale('ar'),
     );
     if (time == null) return;
 

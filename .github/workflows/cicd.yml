@@ -48,10 +48,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
-          cache-dependency-path: ${{ env.BACKEND_DIR }}/package-lock.json
+          cache-dependency-path: ${{ env.BACKEND_DIR }}/package.json
 
       - name: تثبيت حزم الباكند
-        run: npm ci
+        run: npm install
 
       - name: بناء الباكند (TypeScript compile)
         run: npm run build
@@ -163,7 +163,7 @@ jobs:
           cache: 'npm'
 
       - name: تثبيت حزم الباكند
-        run: npm ci
+        run: npm install
 
       - name: بناء الباكند للإنتاج
         run: npm run build

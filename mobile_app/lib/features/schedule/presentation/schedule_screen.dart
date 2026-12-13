@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:training_mobile/core/networking/api_client.dart';
 import 'package:training_mobile/shared/models/schedule_item.dart';
-import 'package:training_mobile/features/subscriptions/presentation/subscription_form_screen.dart';
 
 class ScheduleScreen extends StatefulWidget {
   const ScheduleScreen({super.key});
