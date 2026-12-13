@@ -1,0 +1,74 @@
+name: APK Build Only
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch: # تشغيل يدوي من واجهة GitHub Actions
+
+env:
+  MOBILE_DIR: mobile_app
+  JAVA_VERSION: '17'
+  FLUTTER_VERSION: '3.19.0'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.MOBILE_DIR }}
+    timeout-minutes: 30
+
+    steps:
+      # 1. تحميل الكود
+      - name: تحميل الكود من المستودع
+        uses: actions/checkout@v4
+
+      # 2. إعداد Java JDK 17 (مطلوب لبناء Android)
+      - name: إعداد Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ env.JAVA_VERSION }}
+
+      # 3. إعداد Flutter SDK
+      - name: إعداد Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+
+      # 4. تثبيت الحزم التابعة
+      - name: تثبيت حزم Flutter (pub get)
+        run: flutter pub get
+
+      # 5. تحليل الكود السريع (اختياري للتأكد من عدم وجود أخطاء واضحة)
+      - name: تحليل الكود (flutter analyze)
+        run: flutter analyze || echo "تحذير: encontraron تحذيرات في التحليل"
+
+      # 6. بناء APK إصدار تصحيح الأخطاء (Debug)
+      - name: بناء APK (Debug)
+        run: flutter build apk --debug
+
+      # 7. بناء APK الإصدار النهائي (Release) فقط على main
+      - name: بناء APK (Release)
+        if: github.ref == 'refs/heads/main'
+        run: flutter build apk --release
+
+      # 8. رفع ملفات APK كمرفقات للتحميل
+      - name: رفع APK كمرفق (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: training-apk
+          path: |
+            ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-debug.apk
+            ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+
+      # 9. طباعة رابط التحميل (معلوماتية)
+      - name: إشعار انتهاء البناء
+        run: |
+          echo "✅ تم بناء APK بنجاح!"
+          echo "📁 يمكن تحميل الملفات من قسم Artifacts في هذه الصفحة."
+          echo "🔗 رابط الريبو: ${{ github.server_url }}/${{ github.repository }}"

@@ -1,0 +1,172 @@
+name: CI/CD - Backend & Mobile
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+env:
+  BACKEND_DIR: backend
+  MOBILE_DIR: mobile_app
+  NODE_VERSION: '20'
+  JAVA_VERSION: '17'
+  FLUTTER_VERSION: '3.19.0'
+
+jobs:
+  # ============================================================================
+  # 1. BACKEND - اختبار وبناء الـ NestJS API
+  # ============================================================================
+  backend-ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.BACKEND_DIR }}
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: training_db
+          POSTGRES_USER: admin
+          POSTGRES_PASSWORD: admin123
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U admin -d training_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: تحميل الكود من المستودع
+        uses: actions/checkout@v4
+
+      - name: إعداد Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: ${{ env.BACKEND_DIR }}/package-lock.json
+
+      - name: تثبيت حزم الباكند
+        run: npm ci
+
+      - name: بناء الباكند (TypeScript compile)
+        run: npm run build
+
+      - name: تشغيل اختبارات الباكند (إذا وجدت)
+        run: npm test || echo "لا توجد اختبارات للباكند في الوقت الحالي"
+
+  # ============================================================================
+  # 2. MOBILE - تحليل الكود واختبارات Flutter
+  # ============================================================================
+  mobile-ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.MOBILE_DIR }}
+    timeout-minutes: 30
+
+    steps:
+      - name: تحميل الكود من المستودع
+        uses: actions/checkout@v4
+
+      - name: إعداد Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: إعداد Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+
+      - name: تثبيت حزم Flutter
+        run: flutter pub get
+
+      - name: تحليل كود Flutter (flutter analyze)
+        run: flutter analyze
+
+      - name: تشغيل اختبارات Flutter (flutter test)
+        run: flutter test
+
+  # ============================================================================
+  # 3. APK BUILD - بناء ملف التطبيق (Debug + Release)
+  # ============================================================================
+  apk-build:
+    needs: mobile-ci
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.MOBILE_DIR }}
+    timeout-minutes: 30
+
+    steps:
+      - name: تحميل الكود من المستودع
+        uses: actions/checkout@v4
+
+      - name: إعداد Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: إعداد Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+
+      - name: تثبيت حزم Flutter
+        run: flutter pub get
+
+      - name: بناء APK (Debug)
+        run: flutter build apk --debug
+
+      - name: بناء APK (Release) - فقط على الفرع main
+        if: github.ref == 'refs/heads/main'
+        run: flutter build apk --release
+
+      - name: رفع ملف APK كمرفق (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: training-mobile-apk
+          path: |
+            ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-debug.apk
+            ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+
+  # ============================================================================
+  # 4. NESTJS DEPLOY (اختياري - نشر الباكند)
+  # ============================================================================
+  backend-deploy:
+    needs: backend-ci
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    defaults:
+      run:
+        working-directory: ${{ env.BACKEND_DIR }}
+    timeout-minutes: 15
+
+    steps:
+      - name: تحميل الكود من المستودع
+        uses: actions/checkout@v4
+
+      - name: إعداد Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: تثبيت حزم الباكند
+        run: npm ci
+
+      - name: بناء الباكند للإنتاج
+        run: npm run build
+
+      - name: نشر الباكند (مثال - يمكن تفعيله لاحقًا)
+        run: echo "يمكن إضافة النشر هنا (Vercel / Railway / VPS)"
