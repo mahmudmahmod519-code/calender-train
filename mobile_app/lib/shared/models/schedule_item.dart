@@ -25,7 +25,7 @@ class ScheduleItem {
     return ScheduleItem(
       id: json['id'] as String,
       dayOfWeek: json['dayOfWeek'] as String,
-      time: DateTime.parse(json['time'] as String),
+      time: DateTime.parse(json['time'] as String).toLocal(),
       isActive: json['isActive'] as bool? ?? true,
       status: json['status'] as String? ?? 'SCHEDULED',
       notes: json['notes'] as String?,

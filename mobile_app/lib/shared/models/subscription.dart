@@ -23,9 +23,9 @@ class Subscription {
       playerName: json['playerName'] as String,
       daysCount: json['daysCount'] as int,
       price: (json['price'] as num).toDouble(),
-      paidAt: DateTime.parse(json['paidAt'] as String),
+      paidAt: DateTime.parse(json['paidAt'] as String).toLocal(),
       notes: json['notes'] as String?,
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      createdAt: DateTime.parse(json['createdAt'] as String).toLocal(),
     );
   }
 }

@@ -9,7 +9,7 @@ on:
 env:
   BACKEND_DIR: backend
   MOBILE_DIR: mobile_app
-  NODE_VERSION: '20'
+  NODE_VERSION: '22'
   JAVA_VERSION: '17'
   FLUTTER_VERSION: '3.19.0'
 

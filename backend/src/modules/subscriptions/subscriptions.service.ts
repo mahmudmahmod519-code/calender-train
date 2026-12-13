@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { DatabaseService } from '../../database/database.service';
 import { CreateSubscriptionDto } from './dto/create-subscription.dto';
 
@@ -7,11 +7,9 @@ export class SubscriptionsService {
   constructor(private db: DatabaseService) {}
 
   async create(dto: CreateSubscriptionDto) {
-    console.log('DTO price raw:', dto.price, 'type:', typeof dto.price);
-    const price = parseFloat(dto.price);
-    console.log('Parsed price:', price, 'isNaN:', isNaN(price));
-    if (isNaN(price) || price < 0) {
-      throw new Error('Invalid price');
+    const price = Number(dto.price);
+    if (!Number.isFinite(price) || price < 0) {
+      throw new BadRequestException('Invalid price');
     }
 
     return this.db.findOne(

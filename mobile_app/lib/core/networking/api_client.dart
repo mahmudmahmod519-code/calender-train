@@ -13,9 +13,9 @@ class ApiClient {
   ));
 
   // GET schedule (public - for players)
-  Future<Map<String, dynamic>> getSchedule() async {
+  Future<List<dynamic>> getSchedule() async {
     final response = await _dio.get(ApiConfig.scheduleEndpoint);
-    return response.data;
+    return response.data as List<dynamic>;
   }
 
   // POST subscription (public - for players)

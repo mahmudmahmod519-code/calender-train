@@ -38,7 +38,7 @@ class _SubscriptionFormScreenState extends State<SubscriptionFormScreen> {
       locale: const Locale('ar'),
     );
     if (date == null) return;
-    if (!mounted) return;
+    if (!context.mounted) return;
 
     final time = await showTimePicker(
       context: context,

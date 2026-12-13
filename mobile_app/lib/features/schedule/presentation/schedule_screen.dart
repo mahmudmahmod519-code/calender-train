@@ -30,11 +30,11 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       _error = null;
     });
     try {
-      final data = await _api.getSchedule();
-      // Backend returns a list directly
-      final List<dynamic> list = data as List<dynamic>;
+      final list = await _api.getSchedule();
       setState(() {
-        _schedules = list.map((json) => ScheduleItem.fromJson(json)).toList();
+        _schedules = list
+            .map((json) => ScheduleItem.fromJson(json as Map<String, dynamic>))
+            .toList();
         _isLoading = false;
       });
     } catch (e) {

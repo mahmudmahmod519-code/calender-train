@@ -25,7 +25,6 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   }
 
   query(text: string, params?: any[]): Promise<QueryResult> {
-    console.log('SQL:', text.substring(0, 120), 'PARAMS:', params);
     return this.pool.query(text, params);
   }
 

@@ -5,13 +5,12 @@ import {
   Query,
   UseGuards,
   Res,
-  Req,
+  Body,
 } from '@nestjs/common';
 import { SubscriptionsService } from './subscriptions.service';
 import { CreateSubscriptionDto } from './dto/create-subscription.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { Response } from 'express';
-import { Request as ExpressRequest } from 'express';
 
 @Controller('subscriptions')
 export class SubscriptionsController {
@@ -19,10 +18,8 @@ export class SubscriptionsController {
 
   // Public: player registers subscription
   @Post()
-  create(@Req() req: ExpressRequest) {
-    const fs = require('fs');
-    fs.appendFileSync('/tmp/debug.log', `CONTROLLER: POST /subscriptions body=${JSON.stringify(req.body)}\n`);
-    return this.subs.create(req.body as any);
+  create(@Body() dto: CreateSubscriptionDto) {
+    return this.subs.create(dto);
   }
 
   // Admin: list all subscriptions
