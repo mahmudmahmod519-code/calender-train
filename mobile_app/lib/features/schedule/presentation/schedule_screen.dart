@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:training_mobile/core/networking/api_client.dart';
 import 'package:training_mobile/core/services/app_update_service.dart';
-import 'package:training_mobile/core/services/schedule_notification_service.dart';
 import 'package:training_mobile/shared/models/schedule_item.dart';
 
 class ScheduleScreen extends StatefulWidget {
@@ -27,7 +26,6 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     super.initState();
     _loadSchedule();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ScheduleNotificationService.instance.init();
       AppUpdateService.checkForUpdate(context);
     });
     _pollTimer = Timer.periodic(
@@ -54,11 +52,6 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       final items = list
           .map((json) => ScheduleItem.fromJson(json as Map<String, dynamic>))
           .toList();
-      List<String> changes = [];
-      try {
-        changes = await ScheduleNotificationService.instance
-            .checkAndNotifyChanges(items);
-      } catch (_) {}
 
       if (!mounted) return;
       setState(() {
@@ -66,16 +59,6 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         _isLoading = false;
         _error = null;
       });
-
-      if (changes.isNotEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(changes.join('\n')),
-            backgroundColor: Colors.orange.shade800,
-            duration: const Duration(seconds: 5),
-          ),
-        );
-      }
     } catch (e) {
       if (!mounted || silent) return;
       setState(() {

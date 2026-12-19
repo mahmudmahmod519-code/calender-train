@@ -1,8 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- مطلوب للاتصال بالباكند -->
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- مطلوب لعرض إشعارات تغيير أو إلغاء مواعيد التمرين (Android 13+) -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="التدريب"
         android:name="${applicationName}"
