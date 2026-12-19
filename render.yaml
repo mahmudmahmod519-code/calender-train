@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: calender-train-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: calender-train-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_EMAIL
+        value: admin@admin.com
+      - key: ADMIN_PASSWORD
+        value: admin123
+      - key: ADMIN_NAME
+        value: System Admin
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: APP_VERSION
+        value: 1.0.0
+      - key: APP_BUILD_NUMBER
+        value: "1"
+      - key: APP_FORCE_UPDATE
+        value: "false"
+      - key: APP_DOWNLOAD_URL
+        value: ""
+      - key: APP_UPDATE_MESSAGE
+        value: يتوفر تحديث جديد للتطبيق
+
+databases:
+  - name: calender-train-db
+    plan: free
+    databaseName: training_db
+    user: admin
