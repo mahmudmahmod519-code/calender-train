@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { ScheduleService, ScheduleStatus } from './schedule.service';
 import type { DatabaseService } from '../../database/database.service';
 
@@ -65,6 +65,100 @@ describe('ScheduleService', () => {
     expect(db.findOne).toHaveBeenCalledWith(
       expect.stringContaining('UPDATE "TrainingSchedule"'),
       ['FRIDAY', ScheduleStatus.SCHEDULED, null],
+    );
+  });
+
+  it('updates the time and keeps the existing status and notes', async () => {
+    const db = createDbMock();
+    const existing = {
+      id: 's1',
+      time: '2026-12-12T18:30:00.000Z',
+      isActive: true,
+      status: ScheduleStatus.CANCELLED,
+      notes: 'old note',
+    };
+    const updated = { ...existing, time: '2026-12-12T19:45:00.000Z' };
+    (db.findOne as ReturnType<typeof vi.fn>)
+      .mockResolvedValueOnce(existing)
+      .mockResolvedValueOnce(updated);
+
+    const service = new ScheduleService(db);
+    const result = await service.updateSchedule('SATURDAY', { time: '19:45' });
+    const expectedTime = new Date(existing.time);
+    expectedTime.setHours(19, 45, 0, 0);
+
+    expect(result).toEqual(updated);
+    expect(db.findOne).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('UPDATE "TrainingSchedule"'),
+      [
+        'SATURDAY',
+        expectedTime.toISOString(),
+        true,
+        ScheduleStatus.CANCELLED,
+        'old note',
+        null,
+      ],
+    );
+  });
+
+  it('creates a schedule row when the day does not exist yet', async () => {
+    const db = createDbMock();
+    const created = {
+      id: 's2',
+      dayOfWeek: 'MONDAY',
+      time: '2026-12-21T18:00:00.000Z',
+    };
+    (db.findOne as ReturnType<typeof vi.fn>)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(created);
+
+    const service = new ScheduleService(db);
+    const result = await service.updateSchedule('MONDAY', {
+      time: '2026-12-21T18:00:00.000Z',
+      notes: 'new note',
+    });
+
+    expect(result).toEqual(created);
+    expect(db.findOne).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('INSERT INTO "TrainingSchedule"'),
+      [
+        'MONDAY',
+        '2026-12-21T18:00:00.000Z',
+        true,
+        ScheduleStatus.SCHEDULED,
+        'new note',
+        null,
+      ],
+    );
+  });
+
+  it('rejects an invalid time value', async () => {
+    const db = createDbMock();
+    (db.findOne as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+      id: 's1',
+      time: '2026-12-12T18:30:00.000Z',
+      isActive: true,
+      status: ScheduleStatus.SCHEDULED,
+      notes: null,
+    });
+
+    const service = new ScheduleService(db);
+
+    await expect(
+      service.updateSchedule('SATURDAY', { time: 'not-a-time' }),
+    ).rejects.toThrow(BadRequestException);
+  });
+
+  it('throws NotFoundException when cancelling a missing day', async () => {
+    const db = createDbMock();
+    (db.findOne as ReturnType<typeof vi.fn>).mockResolvedValueOnce(null);
+
+    const service = new ScheduleService(db);
+
+    await expect(service.cancelSchedule('FRIDAY')).rejects.toThrow(
+      NotFoundException,
     );
   });
 });

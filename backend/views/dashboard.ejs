@@ -1,0 +1,924 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#0D6E4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F4EB',
+        'on-success-container': '#003826',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'light-primary': '#00543A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E4E',
+        'light-on-primary-container': '#98EDC5',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC3',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#793230',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD7',
+        'light-on-tertiary-container': '#3D0508',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF5',
+        'light-on-background': '#181D1A',
+        'light-surface': '#F7FAF5',
+        'light-surface-dim': '#D7DBD6',
+        'light-surface-bright': '#F7FAF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F0',
+        'light-surface-container': '#EBEFEA',
+        'light-surface-container-high': '#E5E9E4',
+        'light-surface-container-highest': '#E0E4DF',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#DAE5DD',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7A73',
+        'light-outline-variant': '#BEC9C1',
+        'light-inverse-surface': '#2D312E',
+        'light-inverse-on-surface': '#EEF2ED',
+        'light-inverse-primary': '#83D7B0',
+        'dark-primary': '#83D7B0',
+        'dark-on-primary': '#003826',
+        'dark-primary-container': '#0D6E4E',
+        'dark-on-primary-container': '#98EDC5',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB3AF',
+        'dark-on-tertiary': '#5A1A1A',
+        'dark-tertiary-container': '#974946',
+        'dark-on-tertiary-container': '#FFD1CE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101412',
+        'dark-on-background': '#E0E4DF',
+        'dark-surface': '#101412',
+        'dark-surface-dim': '#101412',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0D',
+        'dark-surface-container-low': '#181D1A',
+        'dark-surface-container': '#1C211E',
+        'dark-surface-container-high': '#262B28',
+        'dark-surface-container-highest': '#313633',
+        'dark-on-surface': '#E0E4DF',
+        'dark-surface-variant': '#3F4943',
+        'dark-on-surface-variant': '#BEC9C1',
+        'dark-outline': '#88938C',
+        'dark-outline-variant': '#3F4943',
+        'dark-inverse-surface': '#E0E4DF',
+        'dark-inverse-on-surface': '#2D312E',
+        'dark-inverse-primary': '#086C4C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;family=Rubik:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .anim-enter {
+      animation: fadeSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .anim-delay-1 { animation-delay: 40ms; }
+    .anim-delay-2 { animation-delay: 80ms; }
+    .anim-delay-3 { animation-delay: 120ms; }
+    .anim-delay-4 { animation-delay: 160ms; }
+    dialog[open] {
+      animation: modalPop 220ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, dialog[open] { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top RTL Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="group flex items-center gap-gutter-sm cursor-default">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-105 group-hover:rotate-6">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_mma</span>
+          </span>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface leading-tight transition-colors duration-state-change group-hover:text-light-primary" data-design-text-token="headline-md">calender-train</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">لوحة تحكم إدارة التمرين والاشتراكات</p>
+          </div>
+        </div>
+
+        <nav aria-label="التنقل الرئيسي" class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <a href="#schedule-section" class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change" data-design-text-token="label-sm">
+            جدول التمرين
+          </a>
+          <a href="#subscriptions-section" class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change" data-design-text-token="label-sm">
+            الاشتراكات
+          </a>
+          <button id="logout-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high hover:border-light-outline hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,background-color,border-color] duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-sm">تسجيل الخروج</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl flex flex-col gap-section">
+
+      <!-- Section 1: KPI Statistics Cards (GET /subscriptions/stats) -->
+      <section aria-labelledby="stats-heading" class="flex flex-col gap-gutter-md anim-enter">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="stats-heading" class="font-headline text-headline-lg text-light-on-surface transition-colors duration-state-change hover:text-light-primary" data-design-text-token="headline-lg">ملخص الإحصائيات</h2>
+          <span class="font-mono text-label-sm text-light-on-surface-variant px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 transition-[transform,border-color] duration-state-change hover:scale-[1.03] hover:border-light-primary/50" data-design-text-token="label-sm">محدث تلقائياً</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- KPI 1: Total Subscriptions -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group anim-enter anim-delay-1 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:-translate-y-0.5 hover:border-light-primary/60 hover:bg-light-surface-bright transition-[transform,border-color,background-color] duration-surface-enter ease-surface-enter">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change group-hover:text-light-on-surface" data-design-text-token="label-lg">إجمالي عدد الاشتراكات</h3>
+              <span class="w-10 h-10 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-110">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <p id="stat-total-subscriptions" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface tabular-nums transition-transform duration-state-change group-hover:scale-[1.02]" data-design-text-token="display-lg">48</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">اشتراك نشط</span>
+            </div>
+          </article>
+
+          <!-- KPI 2: Total Revenue -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group anim-enter anim-delay-2 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:-translate-y-0.5 hover:border-light-primary/60 hover:bg-light-surface-bright transition-[transform,border-color,background-color] duration-surface-enter ease-surface-enter">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change group-hover:text-light-on-surface" data-design-text-token="label-lg">إجمالي الإيرادات</h3>
+              <span class="w-10 h-10 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-110">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <p id="stat-total-revenue" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-primary tabular-nums transition-transform duration-state-change group-hover:scale-[1.02]" data-design-text-token="display-lg">38,400</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ج.م</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Weekly Training Schedule Management (GET /schedule) -->
+      <section id="schedule-section" aria-labelledby="schedule-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="schedule-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">إدارة جدول التمرين الأسبوعي</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+              الأيام المعتمدة: السبت، الاثنين، الأربعاء، والجمعة — تعديل الوقت والملاحظات أو تفعيل وإلغاء الحصة.
+            </p>
+          </div>
+        </div>
+
+        <div id="schedule-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Rendered by JS from GET /schedule -->
+        </div>
+      </section>
+
+      <!-- Section 3: Player Subscriptions & Export (GET /subscriptions) -->
+      <section id="subscriptions-section" aria-labelledby="subscriptions-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <h2 id="subscriptions-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">اشتراكات اللاعبين</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+              سجل المدفوعات وأيام التمرين لكل لاعب مع البحث السريع وتصدير التقارير.
+            </p>
+          </div>
+
+          <!-- Search & Export Controls -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <!-- Search by player name -->
+            <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center min-w-[240px]">
+              <span class="sr-only">بحث باسم اللاعب</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute right-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="player-search" type="search" placeholder="ابحث باسم اللاعب..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pr-10 pl-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <!-- Export CSV & Excel -->
+            <div class="flex items-center gap-gutter-sm">
+              <button id="export-csv-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-variant/50 hover:border-light-primary/50 hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,background-color,border-color] duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">csv</span>
+                <span data-design-text-token="label-lg">تصدير CSV</span>
+              </button>
+
+              <button id="export-xlsx-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-[transform,background-color] duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+                <span data-design-text-token="label-lg">تصدير Excel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscriptions Table -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="anim-enter anim-delay-3 bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden hover:border-light-outline transition-colors duration-state-change">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm">اسم اللاعب</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm">عدد الأيام</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm">السعر</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm">وقت الدفع</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm">الملاحظات</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm">الإجراءات</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="subscriptions-tbody" class="divide-y divide-light-outline-variant/60">
+                <!-- Rendered by JS from GET /subscriptions -->
+              </tbody>
+            </table>
+          </div>
+          <div id="empty-search-state" hidden class="p-gutter-xl text-center">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">لا توجد اشتراكات مطابقة لاسم اللاعب المدخل.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Edit Schedule Day Modal (PUT /schedule/:day) -->
+  <dialog id="edit-schedule-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="edit-modal-title" aria-describedby="edit-modal-desc" class="w-full max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-0 text-light-on-surface backdrop:bg-light-inverse-surface/50">
+    <form id="edit-schedule-form" method="dialog">
+      <header class="flex items-start justify-between gap-gutter-sm px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+        <div>
+          <h2 id="edit-modal-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">تعديل موعد التمرين</h2>
+          <p id="edit-modal-desc" class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">تحديث الوقت والملاحظات ليوم التدريب.</p>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="إغلاق النافذة" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <input type="hidden" id="edit-day-key">
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">الوقت الحالي</span>
+          <input id="edit-time-input" type="time" required dir="ltr" placeholder="18:30" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface text-right focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">الملاحظات</span>
+          <textarea id="edit-notes-input" rows="3" placeholder="أدخل ملاحظات التمرين..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"></textarea>
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+        <button id="cancel-modal-btn" type="button" class="px-gutter-md py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">إلغاء</span>
+        </button>
+        <button type="submit" class="px-gutter-lg py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">حفظ التعديلات</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Edit Player Subscription Modal (PUT /subscriptions/:id) -->
+  <dialog id="edit-subscription-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="edit-sub-modal-title" aria-describedby="edit-sub-modal-desc" class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-0 text-light-on-surface backdrop:bg-light-inverse-surface/50">
+    <form id="edit-subscription-form" method="dialog">
+      <header class="flex items-start justify-between gap-gutter-sm px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+        <div>
+          <h2 id="edit-sub-modal-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">تعديل بيانات اشتراك اللاعب</h2>
+          <p id="edit-sub-modal-desc" class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">تحديث الاسم، عدد الأيام، السعر، تاريخ ووقت الدفع، والملاحظات.</p>
+        </div>
+        <button id="close-sub-modal-btn" type="button" aria-label="إغلاق النافذة" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-high hover:rotate-90 transition-[transform,background-color] duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <input type="hidden" id="edit-sub-id">
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">اسم اللاعب</span>
+          <input id="edit-sub-name" type="text" required placeholder="أدخل اسم اللاعب" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">عدد الأيام</span>
+            <input id="edit-sub-days" type="number" min="1" required dir="ltr" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface text-right focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">السعر (ج.م)</span>
+            <input id="edit-sub-price" type="number" min="0" required dir="ltr" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface text-right focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">تاريخ ووقت الدفع</span>
+          <input id="edit-sub-paid-at" type="datetime-local" required dir="ltr" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface text-right focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">الملاحظات</span>
+          <textarea id="edit-sub-notes" rows="2" placeholder="أدخل ملاحظات الاشتراك..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change"></textarea>
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+        <button id="cancel-sub-modal-btn" type="button" class="px-gutter-md py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">إلغاء</span>
+        </button>
+        <button type="submit" class="px-gutter-lg py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">حفظ التعديلات</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Delete Player Subscription Confirmation Modal (DELETE /subscriptions/:id) -->
+  <dialog id="delete-subscription-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-sub-modal-title" aria-describedby="delete-sub-modal-body" class="w-full max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-0 text-light-on-surface backdrop:bg-light-inverse-surface/50">
+    <header class="flex items-start justify-between gap-gutter-sm px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-sm bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+        </span>
+        <h2 id="delete-sub-modal-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">حذف اشتراك اللاعب</h2>
+      </div>
+      <button id="close-delete-modal-btn" type="button" aria-label="إغلاق النافذة" class="w-8 h-8 rounded-sm flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-high hover:rotate-90 transition-[transform,background-color] duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="delete-sub-modal-body" class="p-gutter-lg">
+      <input type="hidden" id="delete-sub-id">
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+        هل أنت متأكد من حذف اشتراك اللاعب <strong id="delete-sub-name" class="text-light-on-surface"></strong>؟ لا يمكن التراجع عن هذا الإجراء.
+      </p>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+      <button id="cancel-delete-modal-btn" type="button" class="px-gutter-md py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color] duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">إلغاء</span>
+      </button>
+      <button id="confirm-delete-sub-btn" type="button" class="px-gutter-lg py-2 rounded-sm bg-light-error text-light-on-error font-label text-label-lg hover:opacity-90 hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,opacity] duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">تأكيد الحذف</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite" hidden class="fixed bottom-5 left-5 z-40 flex items-center gap-gutter-sm px-gutter-md py-3 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline-variant anim-enter">
+    <span class="material-symbols-outlined text-[18px] text-light-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="toast-text" class="font-body text-body-sm" data-design-text-token="body-sm">تم تنفيذ العملية بنجاح</span>
+  </div>
+
+  <script>
+    (function () {
+      const API_BASE_URL = window.API_BASE_URL || '';
+
+      const DAY_LABELS = {
+        SATURDAY: 'السبت',
+        MONDAY: 'الاثنين',
+        WEDNESDAY: 'الأربعاء',
+        FRIDAY: 'الجمعة'
+      };
+
+      let scheduleData = [
+        { day: 'SATURDAY', time: '18:30', status: 'SCHEDULED', notes: 'تمرين اللياقة البدنية والتقسيمة على الملعب الرئيسي' },
+        { day: 'MONDAY', time: '19:00', status: 'SCHEDULED', notes: 'تدريب المهارات الفردية والتسديد' },
+        { day: 'WEDNESDAY', time: '19:00', status: 'CANCELLED', notes: 'ملغى مؤقتاً لصيانة أرضية الملعب' },
+        { day: 'FRIDAY', time: '17:00', status: 'SCHEDULED', notes: 'مباراة ودية وتقييم الأداء الأسبوعي' }
+      ];
+
+      let subscriptionsData = [
+        { id: 1, playerName: 'أحمد محمود علي', daysCount: 16, price: 950, paidAt: '2026-12-15 18:20', notes: 'اشتراك شهري كامل — دفع نقدي' },
+        { id: 2, playerName: 'يوسف كريم حسن', daysCount: 12, price: 750, paidAt: '2026-12-14 16:40', notes: 'مجموعة الناشئين المسائية' },
+        { id: 3, playerName: 'عمر طارق إبراهيم', daysCount: 8, price: 520, paidAt: '2026-12-12 20:10', notes: 'نصف شهر — تحويل بنكي' },
+        { id: 4, playerName: 'زياد وليد فتحي', daysCount: 16, price: 950, paidAt: '2026-12-10 17:05', notes: 'تجديد الاشتراك الشهري' },
+        { id: 5, playerName: 'مصطفى سامي عادل', daysCount: 12, price: 750, paidAt: '2026-12-08 19:30', notes: 'حصة إضافية لحراس المرمى' }
+      ];
+
+      function getToken() {
+        try {
+          return localStorage.getItem('access_token') || window.__calenderTrainToken || '';
+        } catch (e) {
+          return window.__calenderTrainToken || '';
+        }
+      }
+
+      function pad2(value) {
+        return String(value).padStart(2, '0');
+      }
+
+      function formatScheduleTime(value) {
+        if (!value) return '';
+        if (/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return value;
+        const date = new Date(value);
+        if (isNaN(date.getTime())) return value;
+        return pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+      }
+
+      function formatDateTime(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        if (isNaN(date.getTime())) return value;
+        return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate()) +
+          ' ' + pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+      }
+
+      function toDateTimeInput(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        if (isNaN(date.getTime())) return '';
+        return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate()) +
+          'T' + pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+      }
+
+      function authHeaders() {
+        const token = getToken();
+        return token ? { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toast-banner');
+        const text = document.getElementById('toast-text');
+        text.textContent = message;
+        toast.hidden = false;
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(function () {
+          toast.hidden = true;
+        }, 3000);
+      }
+
+      function renderSchedule() {
+        const grid = document.getElementById('schedule-grid');
+        grid.innerHTML = '';
+
+        scheduleData.forEach(function (item, index) {
+          const isScheduled = item.status === 'SCHEDULED';
+          const dayAr = DAY_LABELS[item.day] || item.day;
+          const delayClass = 'anim-delay-' + Math.min(index + 1, 4);
+
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'group anim-enter ' + delayClass + ' h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-light-primary/60 hover:bg-light-surface-bright transition-[transform,border-color,background-color] duration-surface-enter ease-surface-enter';
+
+          const badgeClass = isScheduled
+            ? 'bg-success-container text-on-success-container'
+            : 'bg-light-error-container text-light-on-error-container';
+          const badgeIcon = isScheduled ? 'check_circle' : 'cancel';
+          const badgeText = isScheduled ? 'مجدول (SCHEDULED)' : 'ملغى (CANCELLED)';
+
+          const toggleBtnClass = isScheduled
+            ? 'bg-light-error-container text-light-on-error-container hover:bg-light-error hover:text-light-on-error'
+            : 'bg-success-container text-on-success-container hover:bg-light-primary hover:text-light-on-primary';
+          const toggleIcon = isScheduled ? 'cancel' : 'check_circle';
+          const toggleText = isScheduled ? 'إلغاء التمرين' : 'تفعيل التمرين';
+
+          card.innerHTML =
+            '<header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant/60 pb-gutter-sm">' +
+              '<div>' +
+                '<h3 class="font-title text-title-md text-light-on-surface transition-colors duration-state-change group-hover:text-light-primary" data-design-text-token="title-md">' + dayAr + '</h3>' +
+                '<p class="font-mono text-mono-md text-light-primary tabular-nums mt-0.5" data-design-text-token="mono-md">' + (item.displayTime || formatScheduleTime(item.time)) + '</p>' +
+              '</div>' +
+              '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-sm shrink-0 transition-transform duration-state-change group-hover:scale-105 ' + badgeClass + '" data-design-text-token="label-sm">' +
+                '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">' + badgeIcon + '</span>' +
+                badgeText +
+              '</span>' +
+            '</header>' +
+            '<div class="flex-1">' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">' + (item.notes || 'لا توجد ملاحظات') + '</p>' +
+            '</div>' +
+            '<footer class="flex items-center gap-gutter-sm pt-gutter-xs">' +
+              '<button type="button" data-action="edit" data-day="' + item.day + '" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-high hover:border-light-primary/50 hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color,border-color] duration-state-change ease-state-change">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>' +
+                '<span data-design-text-token="label-sm">تعديل</span>' +
+              '</button>' +
+              '<button type="button" data-action="toggle" data-day="' + item.day + '" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-sm font-label text-label-sm hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change ' + toggleBtnClass + '">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">' + toggleIcon + '</span>' +
+                '<span data-design-text-token="label-sm">' + toggleText + '</span>' +
+              '</button>' +
+            '</footer>';
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderSubscriptions(filterText) {
+        const tbody = document.getElementById('subscriptions-tbody');
+        const emptyState = document.getElementById('empty-search-state');
+        const query = (filterText || '').trim().toLowerCase();
+
+        const filtered = subscriptionsData.filter(function (sub) {
+          return !query || sub.playerName.toLowerCase().includes(query);
+        });
+
+        tbody.innerHTML = '';
+        emptyState.hidden = filtered.length > 0;
+
+        filtered.forEach(function (sub) {
+          const tr = document.createElement('tr');
+          tr.className = 'group hover:bg-light-surface-container-low/80 transition-colors duration-state-change';
+          tr.innerHTML =
+            '<td class="px-gutter-md py-3.5 font-label text-label-lg text-light-on-surface whitespace-nowrap transition-colors duration-state-change group-hover:text-light-primary">' +
+              '<span data-design-text-token="label-lg">' + sub.playerName + '</span>' +
+            '</td>' +
+            '<td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">' +
+              '<span data-design-text-token="mono-md">' + sub.daysCount + '</span>' +
+            '</td>' +
+            '<td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-primary tabular-nums whitespace-nowrap">' +
+              '<span data-design-text-token="mono-md">' + sub.price + ' ج.م</span>' +
+            '</td>' +
+            '<td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">' +
+              '<span data-design-text-token="mono-md">' + formatDateTime(sub.paidAt) + '</span>' +
+            '</td>' +
+            '<td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant">' +
+              '<span data-design-text-token="body-sm">' + (sub.notes || '—') + '</span>' +
+            '</td>' +
+            '<td class="px-gutter-md py-3.5 whitespace-nowrap">' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<button type="button" data-action="edit-sub" data-sub-id="' + sub.id + '" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color,color,border-color] duration-state-change ease-state-change">' +
+                  '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>' +
+                  '<span data-design-text-token="label-sm">تعديل</span>' +
+                '</button>' +
+                '<button type="button" data-action="delete-sub" data-sub-id="' + sub.id + '" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm hover:bg-light-error hover:text-light-on-error hover:-translate-y-0.5 active:scale-[0.97] transition-[transform,background-color,color] duration-state-change ease-state-change">' +
+                  '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span>' +
+                  '<span data-design-text-token="label-sm">حذف</span>' +
+                '</button>' +
+              '</div>' +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      async function loadInitialData() {
+        const token = getToken();
+        if (!token) {
+          window.location.href = '/login';
+          return;
+        }
+        try {
+          const meRes = await fetch(API_BASE_URL + '/auth/me', { headers: authHeaders() });
+          if (!meRes.ok) {
+            localStorage.removeItem('access_token');
+            window.location.href = '/login';
+            return;
+          }
+          const [statsRes, schedRes, subsRes] = await Promise.all([
+            fetch(API_BASE_URL + '/subscriptions/stats', { headers: authHeaders() }),
+            fetch(API_BASE_URL + '/schedule', { headers: authHeaders() }),
+            fetch(API_BASE_URL + '/subscriptions', { headers: authHeaders() })
+          ]);
+          if (statsRes.ok) {
+            const stats = await statsRes.json();
+            const totalSubscriptions = typeof stats.totalRecords === 'number' ? stats.totalRecords : stats.totalSubscriptions;
+            if (typeof totalSubscriptions === 'number') {
+              document.getElementById('stat-total-subscriptions').textContent = totalSubscriptions.toLocaleString('en-US');
+            }
+            if (typeof stats.totalRevenue === 'number') {
+              document.getElementById('stat-total-revenue').textContent = stats.totalRevenue.toLocaleString('en-US');
+            }
+          }
+          if (schedRes.ok) {
+            const sched = await schedRes.json();
+            if (Array.isArray(sched) && sched.length) {
+              scheduleData = sched.map(function (item) {
+                return {
+                  day: item.dayOfWeek,
+                  time: item.time,
+                  displayTime: formatScheduleTime(item.time),
+                  status: item.status,
+                  notes: item.notes,
+                  isActive: item.isActive
+                };
+              });
+            }
+          }
+          if (subsRes.ok) {
+            const subs = await subsRes.json();
+            if (Array.isArray(subs)) subscriptionsData = subs;
+          }
+        } catch (e) {
+          // Keep preview demo data when backend is offline
+        }
+        renderSchedule();
+        renderSubscriptions('');
+      }
+
+      // Schedule card actions
+      const modal = document.getElementById('edit-schedule-modal');
+      const editDayKey = document.getElementById('edit-day-key');
+      const editTimeInput = document.getElementById('edit-time-input');
+      const editNotesInput = document.getElementById('edit-notes-input');
+      const editModalTitle = document.getElementById('edit-modal-title');
+
+      document.getElementById('schedule-grid').addEventListener('click', async function (event) {
+        const btn = event.target.closest('button[data-action]');
+        if (!btn) return;
+        const day = btn.getAttribute('data-day');
+        const action = btn.getAttribute('data-action');
+        const item = scheduleData.find(function (d) { return d.day === day; });
+        if (!item) return;
+
+        if (action === 'edit') {
+          editDayKey.value = day;
+          editModalTitle.textContent = 'تعديل موعد يوم ' + (DAY_LABELS[day] || day);
+          editTimeInput.value = item.displayTime || formatScheduleTime(item.time);
+          editNotesInput.value = item.notes || '';
+          modal.showModal();
+        } else if (action === 'toggle') {
+          const isScheduled = item.status === 'SCHEDULED';
+          const endpoint = isScheduled ? '/schedule/' + day + '/cancel' : '/schedule/' + day + '/activate';
+          try {
+            const response = await fetch(API_BASE_URL + endpoint, { method: 'PUT', headers: authHeaders() });
+            if (!response.ok) throw new Error('REQUEST_FAILED');
+            item.status = isScheduled ? 'CANCELLED' : 'SCHEDULED';
+            renderSchedule();
+            showToast(isScheduled ? 'تم إلغاء تمرين يوم ' + DAY_LABELS[day] : 'تم تفعيل تمرين يوم ' + DAY_LABELS[day]);
+          } catch (e) {
+            showToast('تعذر تحديث حالة التمرين');
+          }
+        }
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', function () { modal.close(); });
+      document.getElementById('cancel-modal-btn').addEventListener('click', function () { modal.close(); });
+
+      document.getElementById('edit-schedule-form').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const day = editDayKey.value;
+        const newTime = editTimeInput.value.trim();
+        const newNotes = editNotesInput.value.trim();
+        const item = scheduleData.find(function (d) { return d.day === day; });
+        if (!item) return;
+
+        try {
+          let timePayload = newTime;
+          if (/^([01]\d|2[0-3]):[0-5]\d$/.test(newTime)) {
+            const parsed = item.time ? new Date(item.time) : new Date();
+            const base = isNaN(parsed.getTime()) ? new Date() : parsed;
+            const parts = newTime.split(':').map(Number);
+            base.setHours(parts[0], parts[1], 0, 0);
+            timePayload = base.toISOString();
+          }
+
+          const response = await fetch(API_BASE_URL + '/schedule/' + day, {
+            method: 'PUT',
+            headers: authHeaders(),
+            body: JSON.stringify({ time: timePayload, notes: newNotes })
+          });
+          if (!response.ok) throw new Error('REQUEST_FAILED');
+
+          item.time = timePayload;
+          item.displayTime = newTime || item.displayTime;
+          item.notes = newNotes;
+          renderSchedule();
+          modal.close();
+          showToast('تم حفظ تعديلات يوم ' + (DAY_LABELS[day] || day));
+        } catch (e) {
+          showToast('تعذر حفظ تعديلات التمرين');
+        }
+      });
+
+      // Player subscription edit modal
+      const subModal = document.getElementById('edit-subscription-modal');
+      const editSubId = document.getElementById('edit-sub-id');
+      const editSubName = document.getElementById('edit-sub-name');
+      const editSubDays = document.getElementById('edit-sub-days');
+      const editSubPrice = document.getElementById('edit-sub-price');
+      const editSubPaidAt = document.getElementById('edit-sub-paid-at');
+      const editSubNotes = document.getElementById('edit-sub-notes');
+      const searchInput = document.getElementById('player-search');
+
+      const deleteSubModal = document.getElementById('delete-subscription-modal');
+      const deleteSubId = document.getElementById('delete-sub-id');
+      const deleteSubName = document.getElementById('delete-sub-name');
+
+      document.getElementById('subscriptions-tbody').addEventListener('click', function (event) {
+        const btn = event.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-sub-id');
+        const sub = subscriptionsData.find(function (s) { return s.id === id; });
+        if (!sub) return;
+
+        if (action === 'edit-sub') {
+          editSubId.value = sub.id;
+          editSubName.value = sub.playerName || '';
+          editSubDays.value = sub.daysCount || 1;
+          editSubPrice.value = sub.price || 0;
+          editSubPaidAt.value = toDateTimeInput(sub.paidAt);
+          editSubNotes.value = sub.notes || '';
+          subModal.showModal();
+        } else if (action === 'delete-sub') {
+          deleteSubId.value = sub.id;
+          deleteSubName.textContent = sub.playerName || '';
+          deleteSubModal.showModal();
+        }
+      });
+
+      document.getElementById('close-sub-modal-btn').addEventListener('click', function () { subModal.close(); });
+      document.getElementById('cancel-sub-modal-btn').addEventListener('click', function () { subModal.close(); });
+
+      document.getElementById('close-delete-modal-btn').addEventListener('click', function () { deleteSubModal.close(); });
+      document.getElementById('cancel-delete-modal-btn').addEventListener('click', function () { deleteSubModal.close(); });
+
+      document.getElementById('confirm-delete-sub-btn').addEventListener('click', async function () {
+        const id = deleteSubId.value;
+        const sub = subscriptionsData.find(function (s) { return s.id === id; });
+        const deletedName = sub ? sub.playerName : '';
+
+        try {
+          const response = await fetch(API_BASE_URL + '/subscriptions/' + encodeURIComponent(id), {
+            method: 'DELETE',
+            headers: authHeaders()
+          });
+          if (!response.ok) throw new Error('REQUEST_FAILED');
+
+          subscriptionsData = subscriptionsData.filter(function (s) { return s.id !== id; });
+          renderSubscriptions(searchInput.value);
+          deleteSubModal.close();
+          showToast('تم حذف اشتراك اللاعب ' + deletedName);
+        } catch (e) {
+          showToast('تعذر حذف اشتراك اللاعب');
+        }
+      });
+
+      document.getElementById('edit-subscription-form').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const id = editSubId.value;
+        const sub = subscriptionsData.find(function (s) { return s.id === id; });
+        if (!sub) return;
+
+        const paidAtValue = editSubPaidAt.value.trim();
+        const payload = {
+          playerName: editSubName.value.trim() || sub.playerName,
+          daysCount: Number(editSubDays.value) || sub.daysCount,
+          price: Number(editSubPrice.value),
+          paidAt: paidAtValue ? new Date(paidAtValue).toISOString() : new Date(sub.paidAt).toISOString(),
+          notes: editSubNotes.value.trim()
+        };
+
+        try {
+          const response = await fetch(API_BASE_URL + '/subscriptions/' + encodeURIComponent(id), {
+            method: 'PUT',
+            headers: authHeaders(),
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('REQUEST_FAILED');
+
+          const updated = await response.json();
+          sub.playerName = updated.playerName;
+          sub.daysCount = updated.daysCount;
+          sub.price = updated.price;
+          sub.paidAt = updated.paidAt;
+          sub.notes = updated.notes;
+
+          renderSubscriptions(searchInput.value);
+          subModal.close();
+          showToast('تم تحديث بيانات اللاعب ' + sub.playerName);
+        } catch (e) {
+          showToast('تعذر تحديث بيانات اللاعب');
+        }
+      });
+
+      // Player search
+      searchInput.addEventListener('input', function (event) {
+        renderSubscriptions(event.target.value);
+      });
+
+      // Export buttons
+      async function requestExport(format) {
+        try {
+          const response = await fetch(API_BASE_URL + '/subscriptions/export?format=' + format, { headers: authHeaders() });
+          if (!response.ok) throw new Error('REQUEST_FAILED');
+
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'subscriptions-' + new Date().toISOString().slice(0, 10) + '.' + format;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+          showToast(format === 'csv' ? 'تم تصدير ملف CSV' : 'تم تصدير ملف Excel');
+        } catch (e) {
+          showToast('تعذر تصدير الملف');
+        }
+      }
+
+      document.getElementById('export-csv-btn').addEventListener('click', function () { requestExport('csv'); });
+      document.getElementById('export-xlsx-btn').addEventListener('click', function () { requestExport('xlsx'); });
+
+      // Logout
+      document.getElementById('logout-btn').addEventListener('click', function () {
+        try { localStorage.removeItem('access_token'); } catch (e) {}
+        window.location.href = '/login';
+      });
+
+      loadInitialData();
+    })();
+  </script>
+
+
+</body></html>

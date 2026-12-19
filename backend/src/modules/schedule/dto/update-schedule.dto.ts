@@ -1,13 +1,14 @@
 import {
-  IsDateString,
   IsEnum,
   IsOptional,
   IsBoolean,
+  IsString,
 } from 'class-validator';
 import { ScheduleStatus } from '../schedule.service';
 
 export class UpdateScheduleDto {
-  @IsDateString()
+  // Accepts either a time of day ("18:30") or a full ISO date string.
+  @IsString()
   time: string;
 
   @IsOptional()
@@ -19,8 +20,10 @@ export class UpdateScheduleDto {
   status?: ScheduleStatus;
 
   @IsOptional()
+  @IsString()
   notes?: string;
 
   @IsOptional()
+  @IsString()
   updatedBy?: string;
 }

@@ -6,13 +6,24 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   private pool: Pool;
 
   constructor() {
-    this.pool = new Pool({
-      host: process.env.PG_HOST ?? 'localhost',
-      port: parseInt(process.env.PG_PORT ?? '5432', 10),
-      user: process.env.PG_USER ?? 'admin',
-      password: process.env.PG_PASSWORD ?? 'admin123',
-      database: process.env.PG_DATABASE ?? 'training_db',
-    });
+    if (process.env.DATABASE_URL) {
+      const useSsl =
+        process.env.PG_SSL === 'true' ||
+        (!process.env.DATABASE_URL.includes('localhost') &&
+          !process.env.DATABASE_URL.includes('127.0.0.1'));
+      this.pool = new Pool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: useSsl ? { rejectUnauthorized: false } : false,
+      });
+    } else {
+      this.pool = new Pool({
+        host: process.env.PG_HOST ?? 'localhost',
+        port: parseInt(process.env.PG_PORT ?? '5432', 10),
+        user: process.env.PG_USER ?? 'admin',
+        password: process.env.PG_PASSWORD ?? 'admin123',
+        database: process.env.PG_DATABASE ?? 'training_db',
+      });
+    }
   }
 
   async onModuleInit() {

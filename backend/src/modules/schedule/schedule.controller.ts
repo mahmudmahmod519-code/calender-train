@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Controller,
   Get,
   Put,
@@ -15,7 +16,9 @@ const VALID_DAYS = ['SATURDAY', 'MONDAY', 'WEDNESDAY', 'FRIDAY'];
 function validateDay(day: string): string {
   const upper = day.toUpperCase();
   if (!VALID_DAYS.includes(upper)) {
-    throw new Error(`Invalid day: ${day}. Valid days: ${VALID_DAYS.join(', ')}`);
+    throw new BadRequestException(
+      `Invalid day: ${day}. Valid days: ${VALID_DAYS.join(', ')}`,
+    );
   }
   return upper;
 }
@@ -43,14 +46,14 @@ export class ScheduleController {
   // Admin: cancel a day
   @UseGuards(JwtAuthGuard)
   @Put(':day/cancel')
-  cancelSchedule(@Param('day') day: string, @Body() body: { updatedBy?: string }) {
-    return this.schedule.cancelSchedule(validateDay(day), body.updatedBy);
+  cancelSchedule(@Param('day') day: string, @Body() body?: { updatedBy?: string }) {
+    return this.schedule.cancelSchedule(validateDay(day), body?.updatedBy);
   }
 
   // Admin: activate a day
   @UseGuards(JwtAuthGuard)
   @Put(':day/activate')
-  activateSchedule(@Param('day') day: string, @Body() body: { updatedBy?: string }) {
-    return this.schedule.activateSchedule(validateDay(day), body.updatedBy);
+  activateSchedule(@Param('day') day: string, @Body() body?: { updatedBy?: string }) {
+    return this.schedule.activateSchedule(validateDay(day), body?.updatedBy);
   }
 }

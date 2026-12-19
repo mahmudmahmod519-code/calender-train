@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -9,8 +10,6 @@ export enum ScheduleStatus {
   SCHEDULED = 'SCHEDULED',
   CANCELLED = 'CANCELLED',
 }
-
-const DAYS_ORDER: string[] = ['SATURDAY', 'MONDAY', 'WEDNESDAY', 'FRIDAY'];
 
 @Injectable()
 export class ScheduleService {
@@ -35,9 +34,10 @@ export class ScheduleService {
 
   async updateSchedule(dayOfWeek: string, dto: UpdateScheduleDto) {
     const existing = await this.db.findOne(
-      'SELECT id FROM "TrainingSchedule" WHERE "dayOfWeek" = $1',
+      'SELECT id, time, "isActive", status, notes FROM "TrainingSchedule" WHERE "dayOfWeek" = $1',
       [dayOfWeek],
     );
+    const time = this.toTimestamp(dto.time, existing?.time);
 
     if (!existing) {
       return this.db.findOne(
@@ -46,7 +46,7 @@ export class ScheduleService {
          RETURNING *`,
         [
           dayOfWeek,
-          new Date(dto.time).toISOString(),
+          time,
           dto.isActive ?? true,
           dto.status ?? ScheduleStatus.SCHEDULED,
           dto.notes ?? null,
@@ -62,32 +62,59 @@ export class ScheduleService {
        RETURNING *`,
       [
         dayOfWeek,
-        new Date(dto.time).toISOString(),
-        dto.isActive ?? true,
-        dto.status ?? ScheduleStatus.SCHEDULED,
-        dto.notes ?? null,
+        time,
+        dto.isActive ?? existing.isActive,
+        dto.status ?? existing.status,
+        dto.notes ?? existing.notes ?? null,
         dto.updatedBy ?? null,
       ],
     );
   }
 
+  // Turns a time of day ("18:30") into a timestamp, keeping the date of the
+  // stored schedule. Full ISO date strings are accepted as-is.
+  private toTimestamp(time: string, existingTime?: Date | string): string {
+    if (/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+      const base = existingTime ? new Date(existingTime) : new Date();
+      const [hours, minutes] = time.split(':').map(Number);
+      base.setHours(hours, minutes, 0, 0);
+      return base.toISOString();
+    }
+
+    const parsed = new Date(time);
+    if (Number.isNaN(parsed.getTime())) {
+      throw new BadRequestException(
+        'Invalid time. Use HH:MM or an ISO date string.',
+      );
+    }
+    return parsed.toISOString();
+  }
+
   async cancelSchedule(dayOfWeek: string, updatedBy?: string) {
-    return this.db.findOne(
+    const schedule = await this.db.findOne(
       `UPDATE "TrainingSchedule"
        SET status = $2, "updatedBy" = $3, "updatedAt" = now()
        WHERE "dayOfWeek" = $1
        RETURNING *`,
       [dayOfWeek, ScheduleStatus.CANCELLED, updatedBy ?? null],
     );
+    if (!schedule) {
+      throw new NotFoundException(`No schedule found for day ${dayOfWeek}`);
+    }
+    return schedule;
   }
 
   async activateSchedule(dayOfWeek: string, updatedBy?: string) {
-    return this.db.findOne(
+    const schedule = await this.db.findOne(
       `UPDATE "TrainingSchedule"
        SET status = $2, "updatedBy" = $3, "updatedAt" = now()
        WHERE "dayOfWeek" = $1
        RETURNING *`,
       [dayOfWeek, ScheduleStatus.SCHEDULED, updatedBy ?? null],
     );
+    if (!schedule) {
+      throw new NotFoundException(`No schedule found for day ${dayOfWeek}`);
+    }
+    return schedule;
   }
 }

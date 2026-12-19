@@ -2,6 +2,9 @@ import {
   Controller,
   Post,
   Get,
+  Put,
+  Delete,
+  Param,
   Query,
   UseGuards,
   Res,
@@ -9,8 +12,9 @@ import {
 } from '@nestjs/common';
 import { SubscriptionsService } from './subscriptions.service';
 import { CreateSubscriptionDto } from './dto/create-subscription.dto';
+import { UpdateSubscriptionDto } from './dto/update-subscription.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { Response } from 'express';
+import type { Response } from 'express';
 
 @Controller('subscriptions')
 export class SubscriptionsController {
@@ -34,6 +38,20 @@ export class SubscriptionsController {
   @Get('stats')
   getStats() {
     return this.subs.getStats();
+  }
+
+  // Admin: update a subscription
+  @UseGuards(JwtAuthGuard)
+  @Put(':id')
+  update(@Param('id') id: string, @Body() dto: UpdateSubscriptionDto) {
+    return this.subs.update(id, dto);
+  }
+
+  // Admin: delete a subscription
+  @UseGuards(JwtAuthGuard)
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.subs.remove(id);
   }
 
   // Admin: export to CSV/XLSX
