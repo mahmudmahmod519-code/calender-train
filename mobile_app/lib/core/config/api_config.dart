@@ -7,4 +7,5 @@ class ApiConfig {
   static const String scheduleEndpoint = '/schedule';
   static const String subscriptionsEndpoint = '/subscriptions';
   static const String authLoginEndpoint = '/auth/login';
+  static const String appVersionEndpoint = '/app/version';
 }

@@ -39,6 +39,12 @@ class ApiClient {
     return response.data;
   }
 
+  // GET app version info (public - for update checks)
+  Future<Map<String, dynamic>> getAppVersion() async {
+    final response = await _dio.get(ApiConfig.appVersionEndpoint);
+    return Map<String, dynamic>.from(response.data as Map);
+  }
+
   // POST login (admin)
   Future<Map<String, dynamic>> login({
     required String email,
