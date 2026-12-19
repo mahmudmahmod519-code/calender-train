@@ -27,6 +27,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     super.initState();
     _loadSchedule();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      ScheduleNotificationService.instance.init();
       AppUpdateService.checkForUpdate(context);
     });
     _pollTimer = Timer.periodic(
@@ -53,8 +54,11 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       final items = list
           .map((json) => ScheduleItem.fromJson(json as Map<String, dynamic>))
           .toList();
-      final changes = await ScheduleNotificationService.instance
-          .checkAndNotifyChanges(items);
+      List<String> changes = [];
+      try {
+        changes = await ScheduleNotificationService.instance
+            .checkAndNotifyChanges(items);
+      } catch (_) {}
 
       if (!mounted) return;
       setState(() {

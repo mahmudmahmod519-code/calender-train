@@ -24,16 +24,21 @@ class ScheduleNotificationService {
   Future<void> init() async {
     if (_initialized) return;
 
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const initSettings = InitializationSettings(android: androidSettings);
+    try {
+      const androidSettings =
+          AndroidInitializationSettings('@mipmap/ic_launcher');
+      const initSettings = InitializationSettings(android: androidSettings);
 
-    await _plugin.initialize(initSettings);
+      await _plugin.initialize(initSettings);
 
-    final androidImpl = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    await androidImpl?.requestNotificationsPermission();
+      final androidImpl = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      await androidImpl?.requestNotificationsPermission();
 
-    _initialized = true;
+      _initialized = true;
+    } catch (_) {
+      // Never crash the app if notifications fail to initialize on a device.
+    }
   }
 
   /// Compares [current] schedules with the last saved snapshot.
@@ -97,20 +102,25 @@ class ScheduleNotificationService {
     required String title,
     required String body,
   }) async {
-    if (!_initialized) {
-      await init();
+    try {
+      if (!_initialized) {
+        await init();
+      }
+      if (!_initialized) return;
+
+      const androidDetails = AndroidNotificationDetails(
+        _channelId,
+        _channelName,
+        channelDescription: _channelDescription,
+        importance: Importance.high,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+      );
+      const details = NotificationDetails(android: androidDetails);
+
+      await _plugin.show(_nextId++, title, body, details);
+    } catch (_) {
+      // Fail silently so UI/polling never crashes.
     }
-
-    const androidDetails = AndroidNotificationDetails(
-      _channelId,
-      _channelName,
-      channelDescription: _channelDescription,
-      importance: Importance.high,
-      priority: Priority.high,
-      icon: '@mipmap/ic_launcher',
-    );
-    const details = NotificationDetails(android: androidDetails);
-
-    await _plugin.show(_nextId++, title, body, details);
   }
 }
