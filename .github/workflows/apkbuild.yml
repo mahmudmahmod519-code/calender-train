@@ -47,23 +47,16 @@ jobs:
       - name: تحليل الكود (flutter analyze)
         run: flutter analyze || true
 
-      # 6. بناء APK إصدار تصحيح الأخطاء (Debug)
-      - name: بناء APK (Debug)
-        run: flutter build apk --debug
-
-      # 7. بناء APK الإصدار النهائي (Release) فقط على main
+      # 6. بناء APK الإصدار النهائي (Release) فقط
       - name: بناء APK (Release)
-        if: github.ref == 'refs/heads/main'
         run: flutter build apk --release
 
-      # 8. رفع ملفات APK كمرفقات للتحميل
+      # 7. رفع ملف APK كمرفق للتحميل
       - name: رفع APK كمرفق (Artifact)
         uses: actions/upload-artifact@v4
         with:
           name: training-apk
-          path: |
-            ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-debug.apk
-            ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+          path: ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
       # 9. طباعة رابط التحميل (معلوماتية)

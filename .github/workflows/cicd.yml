@@ -95,7 +95,7 @@ jobs:
         run: flutter test
 
   # ============================================================================
-  # 3. APK BUILD - بناء ملف التطبيق (Debug + Release)
+  # 3. APK BUILD - بناء ملف التطبيق (Release فقط)
   # ============================================================================
   apk-build:
     needs: mobile-ci
@@ -124,20 +124,14 @@ jobs:
       - name: تثبيت حزم Flutter
         run: flutter pub get
 
-      - name: بناء APK (Debug)
-        run: flutter build apk --debug
-
-      - name: بناء APK (Release) - فقط على الفرع main
-        if: github.ref == 'refs/heads/main'
+      - name: بناء APK (Release)
         run: flutter build apk --release
 
       - name: رفع ملف APK كمرفق (Artifact)
         uses: actions/upload-artifact@v4
         with:
           name: training-mobile-apk
-          path: |
-            ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-debug.apk
-            ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+          path: ${{ env.MOBILE_DIR }}/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
   # ============================================================================
