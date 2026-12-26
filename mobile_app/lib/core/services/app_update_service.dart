@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:package_info_plus/package_info_plus.dart';
+import 'package:training_mobile/core/config/api_config.dart';
 import 'package:training_mobile/core/networking/api_client.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -14,12 +14,12 @@ class AppUpdateService {
 
     try {
       final api = ApiClient();
-      final info = await PackageInfo.fromPlatform();
-      final localBuild = int.tryParse(info.buildNumber) ?? 1;
+      const localBuild = ApiConfig.appBuildNumber;
+      const localVersion = ApiConfig.appVersion;
 
       final remote = await api.getAppVersion();
       final remoteBuild = (remote['buildNumber'] as num?)?.toInt() ?? localBuild;
-      final remoteVersion = remote['version'] as String? ?? info.version;
+      final remoteVersion = remote['version'] as String? ?? localVersion;
       final forceUpdate = remote['forceUpdate'] as bool? ?? false;
       final downloadUrl = remote['downloadUrl'] as String? ?? '';
       final message = remote['message'] as String? ?? 'يتوفر تحديث جديد للتطبيق';

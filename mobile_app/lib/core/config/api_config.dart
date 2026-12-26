@@ -8,4 +8,8 @@ class ApiConfig {
   static const String subscriptionsEndpoint = '/subscriptions';
   static const String authLoginEndpoint = '/auth/login';
   static const String appVersionEndpoint = '/app/version';
+
+  // Must match version in pubspec.yaml (e.g., 1.0.0+1)
+  static const String appVersion = '1.0.0';
+  static const int appBuildNumber = 1;
 }
