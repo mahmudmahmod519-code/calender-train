@@ -31,15 +31,16 @@ enum ScheduleStatus {
 }
 
 model TrainingSchedule {
-  id          String         @id @default(cuid())
-  dayOfWeek   DayOfWeek      @unique
-  time        DateTime       // الوقت المحدد للتمرين في هذا اليوم
-  isActive    Boolean        @default(true)
-  status      ScheduleStatus @default(SCHEDULED)
-  notes       String?
-  updatedBy   String?        // الأدمن الذي قام بالتعديل
-  updatedAt   DateTime       @updatedAt
-  createdAt   DateTime       @default(now())
+  id             String         @id @default(cuid())
+  dayOfWeek      DayOfWeek      @unique
+  time           DateTime       // الوقت المحدد للتمرين في هذا اليوم
+  isActive       Boolean        @default(true)
+  status         ScheduleStatus @default(SCHEDULED)
+  cancelledScope String         @default("NONE") // NONE | ALL | SENIOR | JUNIOR
+  notes          String?
+  updatedBy      String?        // الأدمن الذي قام بالتعديل
+  updatedAt      DateTime       @updatedAt
+  createdAt      DateTime       @default(now())
 
   @@index([dayOfWeek])
 }

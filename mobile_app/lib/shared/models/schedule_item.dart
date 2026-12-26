@@ -4,6 +4,7 @@ class ScheduleItem {
   final DateTime time;
   final bool isActive;
   final String status; // 'SCHEDULED' or 'CANCELLED'
+  final String cancelledScope; // 'NONE' | 'ALL' | 'SENIOR' | 'JUNIOR'
   final String? notes;
   final String? updatedBy;
   final DateTime? updatedAt;
@@ -15,6 +16,7 @@ class ScheduleItem {
     required this.time,
     required this.isActive,
     required this.status,
+    this.cancelledScope = 'NONE',
     this.notes,
     this.updatedBy,
     this.updatedAt,
@@ -22,12 +24,18 @@ class ScheduleItem {
   });
 
   factory ScheduleItem.fromJson(Map<String, dynamic> json) {
+    final status = json['status'] as String? ?? 'SCHEDULED';
+    final rawScope = (json['cancelledScope'] as String?)?.toUpperCase();
+    final scope = (rawScope != null && rawScope.isNotEmpty)
+        ? rawScope
+        : (status == 'CANCELLED' ? 'ALL' : 'NONE');
     return ScheduleItem(
       id: json['id'] as String,
       dayOfWeek: json['dayOfWeek'] as String,
       time: DateTime.parse(json['time'] as String).toLocal(),
       isActive: json['isActive'] as bool? ?? true,
-      status: json['status'] as String? ?? 'SCHEDULED',
+      status: status,
+      cancelledScope: scope,
       notes: json['notes'] as String?,
       updatedBy: json['updatedBy'] as String?,
       updatedAt: json['updatedAt'] != null
@@ -39,8 +47,14 @@ class ScheduleItem {
     );
   }
 
-  bool get isCancelled => status == 'CANCELLED';
-  bool get isScheduled => status == 'SCHEDULED';
+  bool get isCancelledAll =>
+      cancelledScope == 'ALL' ||
+      (status == 'CANCELLED' && cancelledScope == 'NONE');
+  bool get isCancelledSenior => cancelledScope == 'SENIOR';
+  bool get isCancelledJunior => cancelledScope == 'JUNIOR';
+  bool get isPartiallyCancelled => isCancelledSenior || isCancelledJunior;
+  bool get isCancelled => isCancelledAll;
+  bool get isScheduled => !isCancelledAll && !isPartiallyCancelled;
 
   String get dayNameAr {
     switch (dayOfWeek) {
@@ -53,10 +67,22 @@ class ScheduleItem {
   }
 
   String get statusAr {
-    switch (status) {
-      case 'CANCELLED': return 'ملغي';
-      case 'SCHEDULED': return 'محدد';
-      default: return status;
-    }
+    if (isCancelledAll) return 'ملغي للكل';
+    if (isCancelledSenior) return 'ملغي للفريق الكبير فقط';
+    if (isCancelledJunior) return 'ملغي للفريق الصغير فقط';
+    return 'محدد للكل';
+  }
+
+  String get badgeTextAr {
+    if (isCancelledAll) return 'ملغي للكل';
+    if (isCancelledSenior) return 'الكبير ملغي';
+    if (isCancelledJunior) return 'الصغير ملغي';
+    return 'محدد';
+  }
+
+  String? get scopeHintAr {
+    if (isCancelledSenior) return 'الفريق الصغير يتمرن في موعده';
+    if (isCancelledJunior) return 'الفريق الكبير يتمرن في موعده';
+    return null;
   }
 }

@@ -4,7 +4,7 @@ import {
   IsBoolean,
   IsString,
 } from 'class-validator';
-import { ScheduleStatus } from '../schedule.service';
+import { CancelledScope, ScheduleStatus } from '../schedule.service';
 
 export class UpdateScheduleDto {
   // Accepts either a time of day ("18:30") or a full ISO date string.
@@ -18,6 +18,10 @@ export class UpdateScheduleDto {
   @IsOptional()
   @IsEnum(ScheduleStatus)
   status?: ScheduleStatus;
+
+  @IsOptional()
+  @IsEnum(CancelledScope)
+  cancelledScope?: CancelledScope;
 
   @IsOptional()
   @IsString()

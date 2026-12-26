@@ -7,7 +7,7 @@ import {
   Body,
   UseGuards,
 } from '@nestjs/common';
-import { ScheduleService } from './schedule.service';
+import { CancelledScope, ScheduleService } from './schedule.service';
 import { UpdateScheduleDto } from './dto/update-schedule.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
@@ -43,11 +43,18 @@ export class ScheduleController {
     return this.schedule.updateSchedule(validateDay(day), dto);
   }
 
-  // Admin: cancel a day
+  // Admin: cancel a day (for ALL, SENIOR, or JUNIOR)
   @UseGuards(JwtAuthGuard)
   @Put(':day/cancel')
-  cancelSchedule(@Param('day') day: string, @Body() body?: { updatedBy?: string }) {
-    return this.schedule.cancelSchedule(validateDay(day), body?.updatedBy);
+  cancelSchedule(
+    @Param('day') day: string,
+    @Body() body?: { updatedBy?: string; scope?: CancelledScope },
+  ) {
+    return this.schedule.cancelSchedule(
+      validateDay(day),
+      body?.updatedBy,
+      body?.scope ?? CancelledScope.ALL,
+    );
   }
 
   // Admin: activate a day

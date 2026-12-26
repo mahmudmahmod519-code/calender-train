@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { ScheduleService, ScheduleStatus } from './schedule.service';
+import { CancelledScope, ScheduleService, ScheduleStatus } from './schedule.service';
 import type { DatabaseService } from '../../database/database.service';
 
 function createDbMock() {
@@ -50,7 +50,47 @@ describe('ScheduleService', () => {
     );
     expect(db.findOne).toHaveBeenCalledWith(
       expect.stringContaining('UPDATE "TrainingSchedule"'),
-      ['MONDAY', ScheduleStatus.CANCELLED, 'admin'],
+      ['MONDAY', ScheduleStatus.CANCELLED, CancelledScope.ALL, 'admin'],
+    );
+  });
+
+  it('cancels a schedule for SENIOR team only without cancelling the whole day', async () => {
+    const db = createDbMock();
+    const updated = {
+      dayOfWeek: 'MONDAY',
+      status: ScheduleStatus.SCHEDULED,
+      cancelledScope: CancelledScope.SENIOR,
+    };
+    (db.findOne as ReturnType<typeof vi.fn>).mockResolvedValue(updated);
+
+    const service = new ScheduleService(db);
+
+    await expect(
+      service.cancelSchedule('MONDAY', 'admin', CancelledScope.SENIOR),
+    ).resolves.toEqual(updated);
+    expect(db.findOne).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE "TrainingSchedule"'),
+      ['MONDAY', ScheduleStatus.SCHEDULED, CancelledScope.SENIOR, 'admin'],
+    );
+  });
+
+  it('cancels a schedule for JUNIOR team only without cancelling the whole day', async () => {
+    const db = createDbMock();
+    const updated = {
+      dayOfWeek: 'WEDNESDAY',
+      status: ScheduleStatus.SCHEDULED,
+      cancelledScope: CancelledScope.JUNIOR,
+    };
+    (db.findOne as ReturnType<typeof vi.fn>).mockResolvedValue(updated);
+
+    const service = new ScheduleService(db);
+
+    await expect(
+      service.cancelSchedule('WEDNESDAY', 'admin', CancelledScope.JUNIOR),
+    ).resolves.toEqual(updated);
+    expect(db.findOne).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE "TrainingSchedule"'),
+      ['WEDNESDAY', ScheduleStatus.SCHEDULED, CancelledScope.JUNIOR, 'admin'],
     );
   });
 
@@ -64,7 +104,7 @@ describe('ScheduleService', () => {
     await expect(service.activateSchedule('FRIDAY')).resolves.toEqual(updated);
     expect(db.findOne).toHaveBeenCalledWith(
       expect.stringContaining('UPDATE "TrainingSchedule"'),
-      ['FRIDAY', ScheduleStatus.SCHEDULED, null],
+      ['FRIDAY', ScheduleStatus.SCHEDULED, CancelledScope.NONE, null],
     );
   });
 
@@ -96,6 +136,7 @@ describe('ScheduleService', () => {
         expectedTime.toISOString(),
         true,
         ScheduleStatus.CANCELLED,
+        CancelledScope.ALL,
         'old note',
         null,
       ],
@@ -128,6 +169,7 @@ describe('ScheduleService', () => {
         '2026-12-21T18:00:00.000Z',
         true,
         ScheduleStatus.SCHEDULED,
+        CancelledScope.NONE,
         'new note',
         null,
       ],

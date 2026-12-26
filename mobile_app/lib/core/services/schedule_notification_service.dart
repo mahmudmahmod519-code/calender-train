@@ -37,6 +37,7 @@ class ScheduleNotificationService {
       for (final item in current) {
         currentMap[item.dayOfWeek] = {
           'status': item.status,
+          'scope': item.cancelledScope,
           'time':
               '${item.time.hour.toString().padLeft(2, '0')}:${item.time.minute.toString().padLeft(2, '0')}',
         };
@@ -51,20 +52,34 @@ class ScheduleNotificationService {
           if (prev == null) continue;
 
           final prevStatus = prev['status'] as String? ?? 'SCHEDULED';
+          final prevScope = prev['scope'] as String? ??
+              (prevStatus == 'CANCELLED' ? 'ALL' : 'NONE');
           final prevTime = prev['time'] as String? ?? '';
           final newTimeKey = currentMap[item.dayOfWeek]!['time']!;
           final formattedTime = DateFormat('hh:mm a', 'ar').format(item.time);
 
-          if (prevStatus != item.status) {
-            if (item.isCancelled) {
-              const title = 'تم إلغاء التمرين';
-              final body = 'تم إلغاء تمرين يوم ${item.dayNameAr}';
+          if (prevScope != item.cancelledScope || prevStatus != item.status) {
+            if (item.isCancelledAll) {
+              const title = 'تم إلغاء التمرين للكل';
+              final body = 'تم إلغاء تمرين يوم ${item.dayNameAr} للفريقين (الكبير والصغير)';
               messages.add(body);
               await showNotification(title: title, body: body);
-            } else if (item.isScheduled) {
-              const title = 'تم إعادة تفعيل التمرين';
+            } else if (item.isCancelledSenior) {
+              const title = 'إلغاء تمرين الفريق الكبير';
               final body =
-                  'عاد تمرين يوم ${item.dayNameAr} الساعة $formattedTime';
+                  'تم إلغاء تمرين يوم ${item.dayNameAr} للفريق الكبير فقط — الفريق الصغير يتمرن في موعده';
+              messages.add(body);
+              await showNotification(title: title, body: body);
+            } else if (item.isCancelledJunior) {
+              const title = 'إلغاء تمرين الفريق الصغير';
+              final body =
+                  'تم إلغاء تمرين يوم ${item.dayNameAr} للفريق الصغير فقط — الفريق الكبير يتمرن في موعده';
+              messages.add(body);
+              await showNotification(title: title, body: body);
+            } else {
+              const title = 'تم إعادة تفعيل التمرين للكل';
+              final body =
+                  'عاد تمرين يوم ${item.dayNameAr} للكل الساعة $formattedTime';
               messages.add(body);
               await showNotification(title: title, body: body);
             }

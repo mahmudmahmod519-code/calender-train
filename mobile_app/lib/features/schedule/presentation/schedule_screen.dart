@@ -129,22 +129,30 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                         itemCount: _schedules.length,
                         itemBuilder: (context, index) {
                           final item = _schedules[index];
+                          final isAllCancelled = item.isCancelledAll;
+                          final isPartial = item.isPartiallyCancelled;
+                          final statusColor = isAllCancelled
+                              ? Colors.red
+                              : (isPartial
+                                  ? Colors.orange.shade800
+                                  : Colors.green);
+                          final statusBg = isAllCancelled
+                              ? Colors.red.shade100
+                              : (isPartial
+                                  ? Colors.orange.shade100
+                                  : Colors.green.shade100);
+                          final statusIcon = isAllCancelled
+                              ? Icons.event_busy
+                              : (isPartial
+                                  ? Icons.warning_amber_rounded
+                                  : Icons.event_available);
                           return Card(
                             margin: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 8),
                             child: ListTile(
                               leading: CircleAvatar(
-                                backgroundColor: item.isCancelled
-                                    ? Colors.red.shade100
-                                    : Colors.green.shade100,
-                                child: Icon(
-                                  item.isCancelled
-                                      ? Icons.event_busy
-                                      : Icons.event_available,
-                                  color: item.isCancelled
-                                      ? Colors.red
-                                      : Colors.green,
-                                ),
+                                backgroundColor: statusBg,
+                                child: Icon(statusIcon, color: statusColor),
                               ),
                               title: Text(
                                 item.dayNameAr,
@@ -161,26 +169,30 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                                   Text(
                                     'الحالة: ${item.statusAr}',
                                     style: TextStyle(
-                                      color: item.isCancelled
-                                          ? Colors.red
-                                          : Colors.green,
+                                      color: statusColor,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
+                                  if (item.scopeHintAr != null)
+                                    Text(
+                                      item.scopeHintAr!,
+                                      style: TextStyle(
+                                        color: Colors.orange.shade900,
+                                        fontSize: 12,
+                                      ),
+                                    ),
                                   if (item.notes != null &&
                                       item.notes!.isNotEmpty)
                                     Text('ملاحظات: ${item.notes}'),
                                 ],
                               ),
-                              trailing: item.isCancelled
-                                  ? const Text('ملغي',
-                                      style: TextStyle(
-                                          color: Colors.red,
-                                          fontWeight: FontWeight.bold))
-                                  : const Text('محدد',
-                                      style: TextStyle(
-                                          color: Colors.green,
-                                          fontWeight: FontWeight.bold)),
+                              trailing: Text(
+                                item.badgeTextAr,
+                                style: TextStyle(
+                                  color: statusColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
                           );
                         },
