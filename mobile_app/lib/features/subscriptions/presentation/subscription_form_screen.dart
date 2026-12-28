@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:training_mobile/app.dart';
 import 'package:training_mobile/core/networking/api_client.dart';
 
 class SubscriptionFormScreen extends StatefulWidget {
@@ -61,9 +62,14 @@ class _SubscriptionFormScreenState extends State<SubscriptionFormScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_paidAt == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('الرجاء تحديد تاريخ ووقت الدفع'),
-            backgroundColor: Colors.red),
+        SnackBar(
+          content: const Text('الرجاء تحديد تاريخ ووقت الدفع'),
+          backgroundColor: AppColors.danger,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
       );
       return;
     }
@@ -80,9 +86,14 @@ class _SubscriptionFormScreenState extends State<SubscriptionFormScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('تم تسجيل الاشتراك بنجاح'),
-              backgroundColor: Colors.green),
+          SnackBar(
+            content: const Text('تم تسجيل الاشتراك بنجاح'),
+            backgroundColor: AppColors.success,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
         );
         _formKey.currentState!.reset();
         _playerNameController.clear();
@@ -94,8 +105,13 @@ class _SubscriptionFormScreenState extends State<SubscriptionFormScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('فشل التسجيل: $e'),
-              backgroundColor: Colors.red),
+            content: const Text('فشل تسجيل الاشتراك، حاول مرة أخرى.'),
+            backgroundColor: AppColors.danger,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
         );
       }
     } finally {
@@ -108,100 +124,159 @@ class _SubscriptionFormScreenState extends State<SubscriptionFormScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('تسجيل الاشتراك'),
-        centerTitle: true,
       ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           children: [
-            const Text('بيانات الاشتراك',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 24),
-            TextFormField(
-              controller: _playerNameController,
-              decoration: const InputDecoration(
-                labelText: 'اسم اللاعب',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.person),
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.border),
               ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'الرجاء إدخال اسم اللاعب';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _daysCountController,
-              decoration: const InputDecoration(
-                labelText: 'عدد الأيام',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.calendar_today),
-              ),
-              keyboardType: TextInputType.number,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'الرجاء إدخال عدد الأيام';
-                }
-                if (int.tryParse(value) == null || int.parse(value) <= 0) {
-                  return 'أدخل رقمًا صحيحًا أكبر من صفر';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _priceController,
-              decoration: const InputDecoration(
-                labelText: 'السعر',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.attach_money),
-                suffixText: 'جنيه',
-              ),
-              keyboardType: TextInputType.number,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'الرجاء إدخال السعر';
-                }
-                if (double.tryParse(value) == null || double.parse(value) < 0) {
-                  return 'أدخل سعرًا صحيحًا';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            ListTile(
-              leading: const Icon(Icons.access_time),
-              title: const Text('تاريخ ووقت الدفع بالضبط'),
-              subtitle: Text(
-                _paidAt == null
-                    ? 'لم يتم تحديد بعد'
-                    : DateFormat('yyyy-MM-dd hh:mm a', 'ar').format(_paidAt!),
-              ),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-              onTap: () => _selectDateTime(context),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                onPressed: _isSubmitting ? null : _submit,
-                child: _isSubmitting
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text('تسجيل الاشتراك',
-                        style: TextStyle(fontSize: 16)),
-              ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: OutlinedButton(
-                onPressed: _isSubmitting ? null : () => Navigator.pop(context),
-                child: const Text('الرجوع'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'بيانات الاشتراك',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'أدخل بياناتك واضغط تسجيل الاشتراك لحفظ الدفعة.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  TextFormField(
+                    controller: _playerNameController,
+                    decoration: const InputDecoration(
+                      labelText: 'اسم اللاعب',
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'الرجاء إدخال اسم اللاعب';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _daysCountController,
+                    decoration: const InputDecoration(
+                      labelText: 'عدد الأيام',
+                    ),
+                    keyboardType: TextInputType.number,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'الرجاء إدخال عدد الأيام';
+                      }
+                      if (int.tryParse(value) == null ||
+                          int.parse(value) <= 0) {
+                        return 'أدخل رقمًا صحيحًا أكبر من صفر';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _priceController,
+                    decoration: const InputDecoration(
+                      labelText: 'السعر',
+                      suffixText: 'ج.م',
+                    ),
+                    keyboardType: TextInputType.number,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'الرجاء إدخال السعر';
+                      }
+                      if (double.tryParse(value) == null ||
+                          double.parse(value) < 0) {
+                        return 'أدخل سعرًا صحيحًا';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  InkWell(
+                    onTap: () => _selectDateTime(context),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF8FAFC),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'تاريخ ووقت الدفع بالضبط',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textMuted,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            _paidAt == null
+                                ? 'اضغط لتحديد التاريخ والوقت'
+                                : DateFormat('yyyy-MM-dd hh:mm a', 'ar')
+                                    .format(_paidAt!),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: _paidAt == null
+                                  ? AppColors.primary
+                                  : AppColors.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: _isSubmitting ? null : _submit,
+                      child: _isSubmitting
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2.5,
+                              ),
+                            )
+                          : const Text('تسجيل الاشتراك'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: OutlinedButton(
+                      onPressed:
+                          _isSubmitting ? null : () => Navigator.pop(context),
+                      child: const Text('الرجوع'),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

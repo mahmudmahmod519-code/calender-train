@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:training_mobile/app.dart';
 import 'package:training_mobile/core/networking/api_client.dart';
 import 'package:training_mobile/core/services/app_update_service.dart';
 import 'package:training_mobile/core/services/schedule_notification_service.dart';
@@ -72,7 +73,11 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(changes.join('\n')),
-            backgroundColor: Colors.orange.shade800,
+            backgroundColor: AppColors.warning,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             duration: const Duration(seconds: 5),
           ),
         );
@@ -80,7 +85,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     } catch (e) {
       if (!mounted || silent) return;
       setState(() {
-        _error = 'فشل في تحميل المواعيد: $e';
+        _error = 'تعذر تحميل المواعيد، تأكد من الاتصال بالإنترنت.';
         _isLoading = false;
       });
     }
@@ -91,106 +96,265 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('مواعيد التمرين'),
-        centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh_rounded),
+            tooltip: 'تحديث',
             onPressed: _loadSchedule,
-          ),
-          IconButton(
-            icon: const Icon(Icons.receipt_long),
-            onPressed: () =>
-                Navigator.pushNamed(context, '/subscription'),
           ),
         ],
       ),
       body: RefreshIndicator(
+        color: AppColors.primary,
         onRefresh: _loadSchedule,
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(_error!,
-                            style: const TextStyle(color: Colors.red)),
-                        const SizedBox(height: 16),
-                        ElevatedButton(
-                          onPressed: _loadSchedule,
-                          child: const Text('محاولة مرة أخرى'),
+                ? ListView(
+                    children: [
+                      const SizedBox(height: 120),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: AppColors.dangerBg,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: AppColors.danger.withOpacity(0.25),
+                                ),
+                              ),
+                              child: Text(
+                                _error!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: AppColors.danger,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            ElevatedButton(
+                              onPressed: _loadSchedule,
+                              child: const Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 24, vertical: 12),
+                                child: Text('محاولة مرة أخرى'),
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   )
                 : _schedules.isEmpty
-                    ? const Center(child: Text('لا توجد مواعيد محددة'))
+                    ? const Center(
+                        child: Text(
+                          'لا توجد مواعيد محددة حالياً',
+                          style: TextStyle(color: AppColors.textMuted),
+                        ),
+                      )
                     : ListView.builder(
-                        itemCount: _schedules.length,
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+                        itemCount: _schedules.length + 1,
                         itemBuilder: (context, index) {
-                          final item = _schedules[index];
-                          final isAllCancelled = item.isCancelledAll;
-                          final isPartial = item.isPartiallyCancelled;
-                          final statusColor = isAllCancelled
-                              ? Colors.red
-                              : (isPartial
-                                  ? Colors.orange.shade800
-                                  : Colors.green);
-                          final statusBg = isAllCancelled
-                              ? Colors.red.shade100
-                              : (isPartial
-                                  ? Colors.orange.shade100
-                                  : Colors.green.shade100);
-                          final statusIcon = isAllCancelled
-                              ? Icons.event_busy
-                              : (isPartial
-                                  ? Icons.warning_amber_rounded
-                                  : Icons.event_available);
-                          return Card(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 8),
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                backgroundColor: statusBg,
-                                child: Icon(statusIcon, color: statusColor),
+                          if (index == 0) {
+                            return Container(
+                              margin: const EdgeInsets.only(bottom: 16),
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    AppColors.primary,
+                                    AppColors.primaryDark,
+                                  ],
+                                  begin: Alignment.topRight,
+                                  end: Alignment.bottomLeft,
+                                ),
+                                borderRadius: BorderRadius.circular(16),
                               ),
-                              title: Text(
-                                item.dayNameAr,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              subtitle: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                              child: const Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'الوقت: ${_formatter.formatTime(item.time)}',
-                                  ),
-                                  Text(
-                                    'الحالة: ${item.statusAr}',
+                                    'الجدول الأسبوعي للتدريب',
                                     style: TextStyle(
-                                      color: statusColor,
+                                      color: Colors.white,
+                                      fontSize: 17,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  if (item.scopeHintAr != null)
-                                    Text(
-                                      item.scopeHintAr!,
-                                      style: TextStyle(
-                                        color: Colors.orange.shade900,
-                                        fontSize: 12,
-                                      ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    'اسحب للأسفل لتحديث المواعيد ومتابعة حالة الفريق الكبير والصغير.',
+                                    style: TextStyle(
+                                      color: Color(0xFFCCFBF1),
+                                      fontSize: 12.5,
                                     ),
-                                  if (item.notes != null &&
-                                      item.notes!.isNotEmpty)
-                                    Text('ملاحظات: ${item.notes}'),
+                                  ),
                                 ],
                               ),
-                              trailing: Text(
-                                item.badgeTextAr,
-                                style: TextStyle(
-                                  color: statusColor,
-                                  fontWeight: FontWeight.bold,
+                            );
+                          }
+
+                          final item = _schedules[index - 1];
+                          final isAllCancelled = item.isCancelledAll;
+                          final isPartial = item.isPartiallyCancelled;
+
+                          final statusColor = isAllCancelled
+                              ? AppColors.danger
+                              : (isPartial
+                                  ? AppColors.warning
+                                  : AppColors.success);
+                          final statusBg = isAllCancelled
+                              ? AppColors.dangerBg
+                              : (isPartial
+                                  ? AppColors.warningBg
+                                  : AppColors.successBg);
+
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 12),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(16),
+                              child: IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Container(width: 5, color: statusColor),
+                                    Expanded(
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(16),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  item.dayNameAr,
+                                                  style: const TextStyle(
+                                                    fontSize: 17,
+                                                    fontWeight: FontWeight.bold,
+                                                    color:
+                                                        AppColors.textPrimary,
+                                                  ),
+                                                ),
+                                                Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 10,
+                                                      vertical: 4),
+                                                  decoration: BoxDecoration(
+                                                    color: statusBg,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            999),
+                                                    border: Border.all(
+                                                      color: statusColor
+                                                          .withOpacity(0.3),
+                                                    ),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Container(
+                                                        width: 7,
+                                                        height: 7,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: statusColor,
+                                                          shape:
+                                                              BoxShape.circle,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 6),
+                                                      Text(
+                                                        item.badgeTextAr,
+                                                        style: TextStyle(
+                                                          color: statusColor,
+                                                          fontSize: 12,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            const SizedBox(height: 8),
+                                            Text(
+                                              'الوقت: ${_formatter.formatTime(item.time)}',
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.primary,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              'الحالة: ${item.statusAr}',
+                                              style: TextStyle(
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w600,
+                                                color: statusColor,
+                                              ),
+                                            ),
+                                            if (item.scopeHintAr != null) ...[
+                                              const SizedBox(height: 8),
+                                              Container(
+                                                width: double.infinity,
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 6),
+                                                decoration: BoxDecoration(
+                                                  color: AppColors.warningBg,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                  border: Border.all(
+                                                    color: AppColors.warning
+                                                        .withOpacity(0.25),
+                                                  ),
+                                                ),
+                                                child: Text(
+                                                  item.scopeHintAr!,
+                                                  style: const TextStyle(
+                                                    color: AppColors.warning,
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                            if (item.notes != null &&
+                                                item.notes!.isNotEmpty) ...[
+                                              const SizedBox(height: 8),
+                                              Text(
+                                                item.notes!,
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                  color: AppColors.textMuted,
+                                                ),
+                                              ),
+                                            ],
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
@@ -198,16 +362,17 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                         },
                       ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () =>
-            Navigator.pushNamed(context, '/subscription'),
-        child: const Icon(Icons.add),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => Navigator.pushNamed(context, '/subscription'),
+        label: const Text(
+          'تسجيل اشتراك',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }
 }
 
-// Simple formatter helper
 class DateTimeFormatter {
   String formatTime(DateTime dateTime) {
     return DateFormat('hh:mm a', 'ar').format(dateTime);
